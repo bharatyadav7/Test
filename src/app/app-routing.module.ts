@@ -1,7 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-const routes: Routes = [];
+import { EmployeeListComponent } from './components/employee-list/employee-list.component';
+import { EmployeeAddComponent } from './components/employee-add/employee-add.component';
+import { EmployeeEditComponent } from './components/employee-edit/employee-edit.component';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'list', pathMatch: 'full' },
+  { path: 'list', component: EmployeeListComponent },
+  { path: 'add', component: EmployeeAddComponent },
+  { path: 'edit/:id', component: EmployeeEditComponent },
+  { path: '**', redirectTo: 'list' }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
